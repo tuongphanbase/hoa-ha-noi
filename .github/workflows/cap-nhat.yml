@@ -1,0 +1,55 @@
+name: Cập nhật và đưa trang lên
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '20 23 * 12,1-6 0'   # sáng thứ Hai giờ Việt Nam, từ tháng 12 đến tháng 6
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: trang
+  cancel-in-progress: false
+
+jobs:
+  trang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.len.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Lấy nhiệt độ và các lần ghi đã duyệt
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/lay_nhiet_do.py
+          python tools/gom_ghi.py
+          python tools/tinh.py
+          python tools/dung.py
+      - name: Kiểm thử
+        run: python -m unittest discover tests
+      - name: Lưu số liệu mới
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add du-lieu docs
+          git diff --cached --quiet || (git commit -m "Cập nhật số liệu" && git push)
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: len
+        uses: actions/deploy-pages@v5

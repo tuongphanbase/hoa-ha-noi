@@ -1,0 +1,42 @@
+name: Ghi ngày hoa nở
+description: Bạn vừa thấy hoa nở trên phố Hà Nội? Ghi lại để năm sau đoán sát hơn.
+title: "Hoa nở: "
+labels: ["hoa-no"]
+body:
+  - type: markdown
+    attributes:
+      value: Ai cũng xem được phần bạn ghi, nên bạn đừng ghi địa chỉ nhà hay số điện thoại.
+  - type: dropdown
+    id: hoa
+    attributes:
+      label: Loài hoa
+      options: [Hoa ban, Hoa sưa, Hoa gạo, Loa kèn, Bằng lăng]
+    validations:
+      required: true
+  - type: input
+    id: ngay
+    attributes:
+      label: Ngày bạn thấy
+      description: Ghi ngày/tháng/năm.
+      placeholder: 5/3/2027
+    validations:
+      required: true
+  - type: input
+    id: pho
+    attributes:
+      label: Phố hoặc công viên
+      placeholder: Phố Hoàng Diệu
+    validations:
+      required: true
+  - type: dropdown
+    id: muc
+    attributes:
+      label: Hoa nở đến đâu
+      options: [Mới nở vài cây, Nở nhiều, Đang tàn]
+    validations:
+      required: true
+  - type: textarea
+    id: anh
+    attributes:
+      label: Ảnh hoặc ghi chú
+      description: Không bắt buộc. Kéo ảnh vào đây, nên chọn ảnh không rõ mặt người.
