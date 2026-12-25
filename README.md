@@ -1,5 +1,7 @@
 # Hoa Hà Nội bao giờ nở
 
+Trang web: https://tuongphanbase.github.io/hoa-ha-noi/
+
 Trang tĩnh cho biết hoa ban, hoa sưa, hoa gạo, loa kèn, bằng lăng ở Hà Nội thường nở từ ngày nào đến ngày nào, tính từ ngày báo đưa tin 2010 đến 2026. Trang nằm trong `docs/`, GitHub Actions đưa lên Pages (Settings > Pages > Source: GitHub Actions).
 
 - Thêm một năm: thêm dòng vào `du-lieu/ngay-no.csv`, chạy `python tools/tinh.py && python tools/dung.py`. `tinh.py` tự thử lại xem nhiệt độ có đoán tốt hơn ngày trung bình không và in kết quả. Hai câu kết luận ở phần "Nhiệt độ có đoán được ngày nở" viết tay trong `tools/dung.py`, kết quả đổi thì sửa theo.
