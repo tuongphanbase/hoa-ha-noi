@@ -140,7 +140,10 @@ html = f'''<!DOCTYPE html>
 <meta name="claude:search" content="Trang xem mùa hoa đường phố Hà Nội {MUA}: hoa ban, hoa sưa, hoa gạo, loa kèn, bằng lăng thường nở từ ngày nào đến ngày nào, tính từ tin báo 2010 đến 2026. Kéo thanh ngày để biết hôm đó mấy năm đã có hoa. Có phần thử xem nhiệt độ mùa đông đoán được ngày nở không. Nền tường vôi vàng, cửa chớp xanh, tranh vẽ cành hoa. Tên khác: dự báo hoa nở, lịch hoa Hà Nội, bloom calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
 <style>{chu('Phudu', 'phudu', 700)}{chu('Be Vietnam Pro', 'be-vietnam-pro', 400)}{chu('Be Vietnam Pro', 'be-vietnam-pro', 600)}
-{CSS}</style></head><body>
+{CSS}</style>
+<link rel="stylesheet" href="/retro/retro.css?v=3">
+<script src="/retro/retro.js?v=3" defer></script>
+</head><body>
 <header><div class="giua"><div class="chu"><h1>Hoa Hà Nội bao giờ nở?</h1>
 <p class="dan">Mùa xuân {MUA}, hoa ban nhiều khả năng bắt đầu nở trong khoảng <b>{ng(b['tu'])} đến {ng(b['den'])}</b>, hoa sưa trong khoảng <b>{ng(s['tu'])} đến {ng(s['den'])}</b>.</p>
 <p>{tom_dong()[0]}</p><p>{tom_dong()[1]} <a href="#nhiet-do">Vì sao</a></p></div>
